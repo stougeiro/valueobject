@@ -1,4 +1,6 @@
-![PHP](https://img.shields.io/badge/PHP-%20^8.2-777BB4)
+[English](README.md) | [Português](README.pt.md)
+
+![PHP](https://img.shields.io/badge/PHP-%20^8.3-777BB4)
 ![PHPStan-Level](https://img.shields.io/badge/PHPStan-Level%209-224488)
 ![Pest-php](https://img.shields.io/badge/Tests-Passed-019733)
 ![License](https://img.shields.io/badge/License-MIT-777)
@@ -24,7 +26,7 @@ This package provides a minimalistic interface and an extensible abstract class 
 - **Consistent value access**: `value()`  
   Returns the underlying primitive or structured value.
 
-- **Hash support**: `hashCode()`  
+- **Hash support**: `hash()`  
   Deterministic hash based on `toArray()` for use as array keys or in collections.
 
 - **Universal serialization**: `toArray()`  
@@ -61,7 +63,7 @@ $email2->toArray(); // ['email' => 'user@example.com', 'user' => 'user', 'domain
 $email1->equals($email2); // true
 ```
 
-The `hashCode()` method also uses `toArray()`, ensuring consistency when value objects are used as array keys or in collections.
+The `hash()` method also uses `toArray()`, ensuring consistency when value objects are used as array keys or in collections.
 
 ---
 
@@ -79,9 +81,9 @@ composer require stougeiro/valueobject
 ### Defining a Value Object
 
 ```php
-use STDW\ValueObject\ValueObjectAbstracted;
+use STDW\ValueObject\ValueObjectAbstract;
 
-final class Email extends ValueObjectAbstracted
+final class Email extends ValueObjectAbstract
 {
     private function __construct(private readonly string $email) {}
 
@@ -168,7 +170,7 @@ json_encode($email->toArray());
 // '{"email":"user@example.com","user":"user","domain":"example.com"}'
 
 // As array key
-$emails = [$email->hashCode() => $email];
+$emails = [$email->hash() => $email];
 ```
 
 ### Change Detection
@@ -184,6 +186,10 @@ $current->diff($updated);
 $current->diff(Email::fromString('user@example.com'));
 // []
 ```
+
+`diff()` reports the changes needed to turn the current value object into the
+other one: changed and added keys carry the other value; keys present here but
+absent in the other are reported as `null` (removal).
 
 ### Domain-Specific Accessors
 
