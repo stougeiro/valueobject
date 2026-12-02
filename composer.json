@@ -33,7 +33,7 @@
         }
     },
     "require": {
-        "php": ">=8.2"
+        "php": "^8.3"
     },
     "autoload-dev": {
         "psr-4": {
@@ -50,7 +50,9 @@
         }
     },
     "scripts": {
-        "test": "vendor/bin/pest",
-        "stan": "vendor/bin/phpstan"
+        "stan": "@php vendor/bin/phpstan analyse -c phpstan.neon",
+        "test": "vendor/bin/pest --testsuite='Test Suite'",
+        "test:coverage": "vendor/bin/pest --testsuite='Test Suite' --coverage --min=80",
+        "test:perf": "@php -d pcov.enabled=0 -d xdebug.mode=off vendor/bin/pest --testsuite=Performance"
     }
 }
