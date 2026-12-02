@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Fixtures;
 
-use STDW\ValueObject\ValueObjectAbstracted;
+use STDW\ValueObject\ValueObjectAbstract;
 
-final class NonSerializableVO extends ValueObjectAbstracted
+final class NonSerializableVO extends ValueObjectAbstract
 {
     private function __construct(
         private readonly mixed $value,

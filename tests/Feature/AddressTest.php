@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 use Tests\Fixtures\Address;
 
@@ -123,28 +123,28 @@ it('diff handles value to null transition', function () {
 
     $diff = $address1->diff($address2);
 
-    expect($diff)->toBe([]);
+    expect($diff)->toBe(['state' => null]);
 });
 
-it('hashCode is consistent for same values', function () {
+it('hash is consistent for same values', function () {
     $address1 = Address::create('Rua 1', 'São Paulo', 'br', '01234-567', 'SP');
     $address2 = Address::create('Rua 1', 'São Paulo', 'br', '01234-567', 'SP');
 
-    expect($address1->hashCode())->toBe($address2->hashCode());
+    expect($address1->hash())->toBe($address2->hash());
 });
 
-it('hashCode differs with nullable field', function () {
+it('hash differs with nullable field', function () {
     $address1 = Address::create('Rua 1', 'São Paulo', 'br', '01234-567');
     $address2 = Address::create('Rua 1', 'São Paulo', 'br', '01234-567', 'SP');
 
-    expect($address1->hashCode())->not->toBe($address2->hashCode());
+    expect($address1->hash())->not->toBe($address2->hash());
 });
 
-it('hashCode returns valid sha1 hash', function () {
+it('hash returns valid sha1 hash', function () {
     $address = Address::create('Rua 1', 'São Paulo', 'br', '01234-567');
 
-    expect($address->hashCode())->toHaveLength(40)
-        ->and($address->hashCode())->toMatch('/^[a-f0-9]+$/');
+    expect($address->hash())->toHaveLength(40)
+        ->and($address->hash())->toMatch('/^[a-f0-9]+$/');
 });
 
 it('address is immutable', function () {

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Fixtures;
 
-use STDW\ValueObject\ValueObjectAbstracted;
+use STDW\ValueObject\ValueObjectAbstract;
 
-final class Address extends ValueObjectAbstracted
+final class Address extends ValueObjectAbstract
 {
     private function __construct(
         private readonly string $street,

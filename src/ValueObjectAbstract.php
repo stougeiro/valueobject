@@ -1,76 +1,87 @@
 <?php declare(strict_types=1);
 
-    namespace STDW\ValueObject;
+namespace STDW\ValueObject;
 
 
-    abstract class ValueObjectAbstracted implements ValueObjectInterface
+abstract class ValueObjectAbstract implements ValueObjectInterface
+{
+    /**
+     * @return mixed
+     */
+    abstract public function value(): mixed;
+
+    /**
+     * @return string
+     */
+    public function hash(): string
     {
-        /** @return mixed 
-         */
-        public abstract function value(): mixed;
+        return sha1(serialize($this->toArray()));
+    }
 
-        /** @return string 
-         */
-        public function hashCode(): string
-        {
-            return $this->hash($this->toArray());
-        }
+    /**
+     * @return bool
+     */
+    abstract public function isValid(): bool;
 
-        /** @return bool 
-         */
-        public abstract function isValid(): bool;
+    /**
+     * @return string
+     */
+    abstract public function toString(): string;
 
-        /** @return string 
-         */
-        public abstract function toString(): string;
+    /**
+     * @return array<string, mixed>
+     */
+    abstract public function toArray(): array;
 
-        /** @return array<string, mixed>
-         */
-        public abstract function toArray(): array;
+    /**
+     * @param ValueObjectInterface $other
+     * @return bool
+     */
+    final public function equals(ValueObjectInterface $other): bool
+    {
+        return $other instanceof static
+            && $this->toArray() === $other->toArray();
+    }
 
-        /**
-         * @param ValueObjectInterface $other 
-         * @return bool 
-         */
-        public function equals(ValueObjectInterface $other): bool
-        {
-            return $other instanceof static
-                && $this->hash($this->toArray()) === $this->hash($other->toArray());
-        }
+    /**
+     * Changes needed to turn this value object into $other.
+     *
+     * Keys present here but absent in $other are reported as null (removal).
+     *
+     * @param ValueObjectInterface $other
+     * @return array<string, mixed>
+     */
+    final public function diff(ValueObjectInterface $other): array
+    {
+        $current = $this->toArray();
+        $compare = $other->toArray();
+        $changes = [];
 
-        /**
-         * @param ValueObjectInterface $other 
-         * @return array<string, mixed> 
-         */
-        public function diff(ValueObjectInterface $other): array
-        {
-            $current = $this->toArray();
-            $compare = $other->toArray();
-            $changes = [];
-
-            foreach ($compare as $key => $value) {
-                if ( ! isset($current[$key]) || $current[$key] !== $value) {
-                    $changes[$key] = $value;
-                }
+        foreach ($current as $key => $value) {
+            if ( ! array_key_exists($key, $compare)) {
+                $changes[$key] = null;
+                continue;
             }
 
-            return $changes;
+            if ($value !== $compare[$key]) {
+                $changes[$key] = $compare[$key];
+            }
         }
 
-        /** @return string 
-         */
-        public function __toString(): string
-        {
-            return $this->toString();
+        foreach ($compare as $key => $value) {
+            if ( ! array_key_exists($key, $current)) {
+                $changes[$key] = $value;
+            }
         }
 
-
-        /**
-         * @param array<string, mixed> $value 
-         * @return string 
-         */
-        protected function hash(array $value): string
-        {
-            return sha1(serialize($value));
-        }
+        return $changes;
     }
+
+    /**
+     * @return string
+     */
+    final public function __toString(): string
+    {
+        return $this->toString();
+    }
+}

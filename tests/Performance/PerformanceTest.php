@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 use Tests\Fixtures\Email;
 
@@ -50,13 +50,13 @@ it('email equals() performance', function () {
         ->and($perSecond)->toBeGreaterThan(50000);
 });
 
-it('email hashCode() performance', function () {
+it('email hash() performance', function () {
     $email = Email::fromString('user@example.com');
     $iterations = 100000;
     $start = microtime(true);
 
     for ($i = 0; $i < $iterations; $i++) {
-        $email->hashCode();
+        $email->hash();
     }
 
     $elapsed = microtime(true) - $start;
@@ -126,7 +126,7 @@ it('email collection performance', function () {
 
     for ($i = 0; $i < $iterations; $i++) {
         $email = $emails[$i % 1000];
-        $hash = $email->hashCode();
+        $hash = $email->hash();
     }
 
     $elapsed = microtime(true) - $start;

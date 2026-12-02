@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 use Tests\Fixtures\Email;
 
@@ -88,19 +88,19 @@ it('email diff returns empty for same email', function () {
     expect($email1->diff($email2))->toBe([]);
 });
 
-it('email hashCode is consistent', function () {
+it('email hash is consistent', function () {
     $email1 = Email::fromString('user@example.com');
     $email2 = Email::fromString('user@example.com');
 
-    expect($email1->hashCode())->toBe($email2->hashCode());
+    expect($email1->hash())->toBe($email2->hash());
 });
 
 it('email can be used as array key', function () {
     $email = Email::fromString('user@example.com');
-    $emails = [$email->hashCode() => $email];
+    $emails = [$email->hash() => $email];
 
-    expect($emails)->toHaveKey($email->hashCode())
-        ->and($emails[$email->hashCode()])->toBe($email);
+    expect($emails)->toHaveKey($email->hash())
+        ->and($emails[$email->hash()])->toBe($email);
 });
 
 it('email is immutable', function () {

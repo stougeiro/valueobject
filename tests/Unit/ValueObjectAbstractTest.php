@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 it('value returns the underlying value', function () {
     $email = makeEmail('user@example.com');
@@ -27,23 +27,23 @@ it('equals returns false for different VO types', function () {
     expect($email->equals($address))->toBeFalse();
 });
 
-it('hashCode returns consistent hash', function () {
+it('hash returns consistent hash', function () {
     $email1 = makeEmail('user@example.com');
     $email2 = makeEmail('user@example.com');
 
-    expect($email1->hashCode())->toBe($email2->hashCode());
+    expect($email1->hash())->toBe($email2->hash());
 });
 
-it('hashCode returns different hash for different values', function () {
+it('hash returns different hash for different values', function () {
     $email1 = makeEmail('user@example.com');
     $email2 = makeEmail('other@example.com');
 
-    expect($email1->hashCode())->not->toBe($email2->hashCode());
+    expect($email1->hash())->not->toBe($email2->hash());
 });
 
-it('hashCode returns valid sha1 hash', function () {
+it('hash returns valid sha1 hash', function () {
     $email = makeEmail('user@example.com');
-    $hash = $email->hashCode();
+    $hash = $email->hash();
 
     expect($hash)->toHaveLength(40)
         ->and($hash)->toMatch('/^[a-f0-9]+$/');
@@ -132,11 +132,11 @@ it('value object is immutable', function () {
     }
 });
 
-it('hashCode works with non-serializable value', function () {
+it('hash works with non-serializable value', function () {
     $vo = \Tests\Fixtures\NonSerializableVO::fromCallable(fn() => 'test');
 
-    expect($vo->hashCode())->toHaveLength(40)
-        ->and($vo->hashCode())->toMatch('/^[a-f0-9]+$/');
+    expect($vo->hash())->toHaveLength(40)
+        ->and($vo->hash())->toMatch('/^[a-f0-9]+$/');
 });
 
 it('rejects invalid emails', function (string $email) {
